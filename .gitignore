@@ -480,3 +480,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Local SQLite database and journal files
+TicketBookingSystem.db
+TicketBookingSystem.db-*
