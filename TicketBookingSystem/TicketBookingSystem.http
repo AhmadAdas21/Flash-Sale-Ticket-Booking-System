@@ -1,5 +1,48 @@
 @TicketBookingSystem_HostAddress = http://localhost:5057
+@events = {{TicketBookingSystem_HostAddress}}/feature/event
 
+### Create an event before running the requests that use its ID
+# @name createEvent
+POST {{events}}
+Content-Type: application/json
+
+{
+  "eventName": "Amman Concert",
+  "eventDescription": "An evening of live music",
+  "eventCategory": "Music",
+  "eventType": "Outdoor",
+  "eventDate": "2030-04-01T00:00:00",
+  "startTime": "2030-04-01T18:00:00",
+  "endTime": "2030-04-01T20:00:00"
+}
+
+### List all events
+GET {{events}}
+
+### Search by title
+GET {{events}}/search?title=Amman
+
+### Get the created event
+GET {{events}}/{{createEvent.response.body.$.eventId}}
+
+### Update the created event
+PUT {{events}}/{{createEvent.response.body.$.eventId}}
+Content-Type: application/json
+
+{
+  "eventName": "Amman Concert",
+  "eventDescription": "An evening of live music",
+  "eventCategory": "Music",
+  "eventType": "Indoor",
+  "eventDate": "2030-04-01T00:00:00",
+  "startTime": "2030-04-01T19:00:00",
+  "endTime": "2030-04-01T21:00:00"
+}
+
+### Delete the created event
+DELETE {{events}}/{{createEvent.response.body.$.eventId}}
+
+### Weather forecast
 GET {{TicketBookingSystem_HostAddress}}/weatherforecast/
 Accept: application/json
 
