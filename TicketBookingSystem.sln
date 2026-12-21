@@ -5,6 +5,8 @@ VisualStudioVersion = 17.13.35931.197 d17.13
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TicketBookingSystem", "TicketBookingSystem\TicketBookingSystem.csproj", "{CC613BF0-5FE8-45DB-B1C3-7E4FC6C08CB6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TicketBookingSystem.Tests", "TicketBookingSystem.Tests\TicketBookingSystem.Tests.csproj", "{3547876B-EF50-41B2-91E8-B586987AD81D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{CC613BF0-5FE8-45DB-B1C3-7E4FC6C08CB6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CC613BF0-5FE8-45DB-B1C3-7E4FC6C08CB6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CC613BF0-5FE8-45DB-B1C3-7E4FC6C08CB6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3547876B-EF50-41B2-91E8-B586987AD81D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3547876B-EF50-41B2-91E8-B586987AD81D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3547876B-EF50-41B2-91E8-B586987AD81D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3547876B-EF50-41B2-91E8-B586987AD81D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
