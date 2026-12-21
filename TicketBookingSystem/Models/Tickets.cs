@@ -9,6 +9,7 @@
         public string EventName { get; set; }=string.Empty;
         public int Categories {  get; set; }
 
-
+        public Events Event { get; set; } = null!;
+        public Eventgoer Eventgoer { get; set; } = null!;
     }
 }

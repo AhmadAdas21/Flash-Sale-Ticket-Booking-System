@@ -7,3 +7,9 @@ obj/
 *.suo
 .env
 appsettings.Development.json
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan

@@ -11,7 +11,6 @@
         public DateTime EndTime { get; set; }
         public string EventType { get; set; } = string.Empty;
 
-
-
+        public ICollection<Tickets> Tickets { get; set; } = new List<Tickets>();
     }
 }
