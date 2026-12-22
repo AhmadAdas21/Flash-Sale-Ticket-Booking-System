@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using TicketBookingSystem.Interfaces;
 using TicketBookingSystem.Services.EventsServices;
+using TicketBookingSystem.Services.EventgoersServices;
 using TicketBookingSystem.Services.TicketsServices;
 using TicketBookingSystem.Swagger;
 using BookingDbContext = TicketBookingSystem.DataBase.DataBase;
@@ -17,6 +18,9 @@ builder.Services.AddScoped<IEventCommands>(services => services.GetRequiredServi
 builder.Services.AddScoped<TicketServices>();
 builder.Services.AddScoped<ITicketServices>(services => services.GetRequiredService<TicketServices>());
 builder.Services.AddScoped<ITicketCommands>(services => services.GetRequiredService<TicketServices>());
+builder.Services.AddScoped<EventgoerServices>();
+builder.Services.AddScoped<IEventgoerServices>(services => services.GetRequiredService<EventgoerServices>());
+builder.Services.AddScoped<IEventgoerCommands>(services => services.GetRequiredService<EventgoerServices>());
 
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
