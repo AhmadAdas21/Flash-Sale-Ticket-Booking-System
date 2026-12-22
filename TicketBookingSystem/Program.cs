@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
 using TicketBookingSystem.Interfaces;
 using TicketBookingSystem.Services.EventsServices;
 using TicketBookingSystem.Services.TicketsServices;
+using TicketBookingSystem.Swagger;
 using BookingDbContext = TicketBookingSystem.DataBase.DataBase;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,7 +21,16 @@ builder.Services.AddScoped<ITicketCommands>(services => services.GetRequiredServ
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "Ticket Booking API",
+        Version = "v1",
+        Description = "Manage events and tickets. Replace the example IDs with existing event and eventgoer IDs."
+    });
+    options.SchemaFilter<TicketRequestSchemaFilter>();
+});
 
 var app = builder.Build();
 
@@ -32,7 +43,13 @@ await using (var scope = app.Services.CreateAsyncScope())
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(options =>
+    {
+        options.DocumentTitle = "Ticket Booking API";
+        options.SwaggerEndpoint("./v1/swagger.json", "Ticket Booking API v1");
+        options.EnableFilter();
+        options.DisplayRequestDuration();
+    });
 }
 else
 {

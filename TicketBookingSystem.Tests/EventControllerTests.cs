@@ -1,12 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Data.Sqlite;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using TicketBookingSystem.Dtos.Event;
 using TicketBookingSystem.Models;
 using Xunit;
@@ -17,38 +12,15 @@ namespace TicketBookingSystem.Tests;
 public sealed class EventControllerTests : IDisposable
 {
     private const string Route = "/feature/event";
-    private readonly EventApi _api = new();
+    private readonly BookingApi _api = new();
     private readonly HttpClient _client;
 
     public EventControllerTests()
     {
-        _client = _api.CreateClient(new WebApplicationFactoryClientOptions
-        {
-            BaseAddress = new Uri("https://localhost"),
-            AllowAutoRedirect = false
-        });
+        _client = _api.CreateHttpsClient();
     }
 
     public void Dispose() => _api.Dispose();
-
-    private sealed class EventApi : WebApplicationFactory<Program>
-    {
-        protected override void ConfigureWebHost(IWebHostBuilder builder)
-        {
-            builder.ConfigureServices(services =>
-            {
-                services.RemoveAll<DbContextOptions<BookingDbContext>>();
-                services.AddSingleton(_ =>
-                {
-                    var connection = new SqliteConnection("Data Source=:memory:;Foreign Keys=True");
-                    connection.Open();
-                    return connection;
-                });
-                services.AddDbContext<BookingDbContext>((sp, options) =>
-                    options.UseSqlite(sp.GetRequiredService<SqliteConnection>()));
-            });
-        }
-    }
 
     private static T Request<T>(string title) where T : EventRequest, new() => new()
     {
