@@ -19,6 +19,7 @@ namespace TicketBookingSystem.Services.EventsServices
             EventDescription = e.EventDescription,
             EventCategory = e.EventCategory,
             EventType = e.EventType,
+            BasePrice = e.BasePrice,
             EventDate = e.EventDate,
             StartTime = e.StartTime,
             EndTime = e.EndTime
@@ -115,6 +116,7 @@ namespace TicketBookingSystem.Services.EventsServices
             entity.EventDescription = request.EventDescription.Trim();
             entity.EventCategory = request.EventCategory.Trim();
             entity.EventType = request.EventType.Trim();
+            entity.BasePrice = request.BasePrice!.Value;
             entity.EventDate = request.EventDate;
             entity.StartTime = request.StartTime;
             entity.EndTime = request.EndTime;

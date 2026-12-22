@@ -1,13 +1,27 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using TicketBookingSystem.Interfaces;
+using TicketBookingSystem.DataBase;
 using TicketBookingSystem.Services.EventsServices;
 using TicketBookingSystem.Services.EventgoersServices;
 using TicketBookingSystem.Services.TicketsServices;
 using TicketBookingSystem.Swagger;
+using TicketBookingSystem.TicketPricingEngine;
 using BookingDbContext = TicketBookingSystem.DataBase.DataBase;
+using TicketBookingSystem.TicketPricingEngine.interfaces;
+using TicketBookingSystem.TicketPricingEngine.Categories;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddOptions<TicketPricingOptions>()
+    .Bind(builder.Configuration.GetSection("TicketPricing"))
+    .Validate(options => options.VipMultiplier >= 0 && options.VvipMultiplier >= 0,
+        "Ticket price multipliers must be non-negative.")
+    .ValidateOnStart();
+builder.Services.AddSingleton<ITicketPricingStrategy, RegularPricingStrategy>();
+builder.Services.AddSingleton<ITicketPricingStrategy, VipPricingStrategy>();
+builder.Services.AddSingleton<ITicketPricingStrategy, VvipPricingStrategy>();
+builder.Services.AddSingleton<ITicketPricingEngine, TicketPriceCalculator>();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Missing connection string 'DefaultConnection'.");
@@ -41,7 +55,7 @@ var app = builder.Build();
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<BookingDbContext>();
-    await db.Database.EnsureCreatedAsync();
+    await db.InitializeDatabaseAsync();
 }
 
 if (app.Environment.IsDevelopment())

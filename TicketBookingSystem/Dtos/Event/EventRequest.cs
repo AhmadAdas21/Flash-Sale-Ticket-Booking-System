@@ -16,6 +16,9 @@ namespace TicketBookingSystem.Dtos.Event
         [Required, StringLength(50)]
         public string EventType { get; set; } = string.Empty;
 
+        [Required, Range(typeof(decimal), "0", "79228162514264337593543950335")]
+        public decimal? BasePrice { get; set; }
+
         public DateTime EventDate { get; set; }
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }

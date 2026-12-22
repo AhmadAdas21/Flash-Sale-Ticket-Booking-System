@@ -10,6 +10,7 @@
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }
         public string EventType { get; set; } = string.Empty;
+        public decimal BasePrice { get; set; } = 10m;
 
         public ICollection<Tickets> Tickets { get; set; } = new List<Tickets>();
     }

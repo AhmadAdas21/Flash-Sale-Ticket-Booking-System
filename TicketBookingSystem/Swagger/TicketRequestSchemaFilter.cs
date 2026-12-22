@@ -15,14 +15,14 @@ namespace TicketBookingSystem.Swagger
 
             schema.Required.Add("eventId");
             schema.Required.Add("eventgoerId");
-            schema.Properties["ticketPrice"].Minimum = 0;
-            schema.Properties["ticketPrice"].Description = "Use 0 for a free ticket.";
+            schema.Properties.Remove("ticketPrice");
+            schema.Required.Remove("ticketPrice");
+            schema.Description = "The server multiplies the event base price by the category multiplier to calculate the ticket price.";
             schema.Example = new OpenApiObject
             {
                 ["eventId"] = new OpenApiInteger(1),
                 ["eventgoerId"] = new OpenApiInteger(1),
-                ["category"] = new OpenApiString(nameof(TicketCategory.VIP)),
-                ["ticketPrice"] = new OpenApiDouble(12.50)
+                ["category"] = new OpenApiString(nameof(TicketCategory.VIP))
             };
         }
     }

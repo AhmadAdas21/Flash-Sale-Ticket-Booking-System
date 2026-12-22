@@ -18,6 +18,7 @@ namespace TicketBookingSystem.DataBase
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<Events>().HasKey(e => e.EventId);
+            modelBuilder.Entity<Events>().Property(e => e.BasePrice).HasDefaultValue(10m);
             modelBuilder.Entity<Eventgoer>().HasKey(g => g.EventgoerId);
 
             var ticket = modelBuilder.Entity<Tickets>();

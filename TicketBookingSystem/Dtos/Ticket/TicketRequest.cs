@@ -14,7 +14,7 @@ namespace TicketBookingSystem.Dtos.Ticket
         [Required, EnumDataType(typeof(TicketCategory))]
         public TicketCategory? Category { get; set; }
 
-        [Required]
+        // Retained for existing callers. The server calculates the persisted price from the category.
         public decimal? TicketPrice { get; set; }
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

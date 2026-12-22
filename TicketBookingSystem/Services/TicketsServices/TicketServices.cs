@@ -1,16 +1,20 @@
 using System.ComponentModel.DataAnnotations;
 using System.Linq.Expressions;
+using Microsoft.Extensions.Options;
 using Microsoft.EntityFrameworkCore;
 using TicketBookingSystem.Dtos.Ticket;
 using TicketBookingSystem.Interfaces;
 using TicketBookingSystem.Models;
+using TicketBookingSystem.TicketPricingEngine;
 using BookingDbContext = TicketBookingSystem.DataBase.DataBase;
+using TicketBookingSystem.TicketPricingEngine.interfaces;
 
 namespace TicketBookingSystem.Services.TicketsServices
 {
     public class TicketServices : ITicketServices, ITicketCommands
     {
         private readonly BookingDbContext _context;
+        private readonly ITicketPricingEngine _pricingEngine;
 
         private static readonly Expression<Func<Tickets, GetTickets>> Projection = t => new GetTickets
         {
@@ -24,9 +28,23 @@ namespace TicketBookingSystem.Services.TicketsServices
 
         private static readonly Func<Tickets, GetTickets> ToDto = Projection.Compile();
 
-        public TicketServices(BookingDbContext context)
+        public TicketServices(BookingDbContext context, ITicketPricingEngine pricingEngine)
         {
             _context = context;
+            _pricingEngine = pricingEngine;
+        }
+
+        // Preserve direct callers that construct the service with the default pricing configuration.
+        public TicketServices(BookingDbContext context)
+            : this(context, CreateDefaultPricingEngine())
+        {
+        }
+
+        private static ITicketPricingEngine CreateDefaultPricingEngine()
+        {
+            var options = Options.Create(new TicketPricingOptions());
+            return new TicketPriceCalculator(
+                [new RegularPricingStrategy(), new VipPricingStrategy(options), new VvipPricingStrategy(options)]);
         }
 
         public Task<List<GetTickets>> GetAllTickets(CancellationToken cancellationToken)
@@ -115,12 +133,15 @@ namespace TicketBookingSystem.Services.TicketsServices
                 throw new ValidationException(
                     new ValidationResult("Eventgoer not found.", [nameof(request.EventgoerId)]), null, request.EventgoerId);
 
+            var category = request.Category!.Value;
+            var price = _pricingEngine.CalculatePrice(category, references.Event.BasePrice);
+
             ticket.Event = references.Event;
             ticket.EventId = request.EventId;
             ticket.EventName = references.Event.EventName;
             ticket.EventgoerId = request.EventgoerId;
-            ticket.Category = request.Category!.Value;
-            ticket.TicketPrice = request.TicketPrice!.Value;
+            ticket.Category = category;
+            ticket.TicketPrice = price;
         }
     }
 }

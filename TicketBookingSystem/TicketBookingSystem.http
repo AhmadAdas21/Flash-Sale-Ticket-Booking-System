@@ -14,6 +14,7 @@ Content-Type: application/json
   "eventDescription": "An evening of live music",
   "eventCategory": "Music",
   "eventType": "Outdoor",
+  "basePrice": 10,
   "eventDate": "2030-04-01T00:00:00",
   "startTime": "2030-04-01T18:00:00",
   "endTime": "2030-04-01T20:00:00"
@@ -37,6 +38,7 @@ Content-Type: application/json
   "eventDescription": "An evening of live music",
   "eventCategory": "Music",
   "eventType": "Indoor",
+  "basePrice": 20,
   "eventDate": "2030-04-01T00:00:00",
   "startTime": "2030-04-01T19:00:00",
   "endTime": "2030-04-01T21:00:00"
@@ -50,8 +52,7 @@ Content-Type: application/json
 {
   "eventId": {{createEvent.response.body.$.eventId}},
   "eventgoerId": {{eventgoerId}},
-  "category": "VIP",
-  "ticketPrice": 12.50
+  "category": "VIP"
 }
 
 ### List all tickets
@@ -73,8 +74,7 @@ Content-Type: application/json
 {
   "eventId": {{createEvent.response.body.$.eventId}},
   "eventgoerId": {{eventgoerId}},
-  "category": "VVIP",
-  "ticketPrice": 25.00
+  "category": "VVIP"
 }
 
 ### Delete the created ticket before deleting its event
