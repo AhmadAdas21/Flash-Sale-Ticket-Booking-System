@@ -7,14 +7,14 @@ namespace TicketBookingSystem.Exceptions
     {
         public void OnException(ExceptionContext context)
         {
-            if (context.Exception is not CapacityConflictException exception)
+            if (context.Exception is not (CapacityConflictException or ReservationConflictException))
                 return;
 
             var problem = new ProblemDetails
             {
                 Status = StatusCodes.Status409Conflict,
-                Title = "Ticket capacity conflict",
-                Detail = exception.Message,
+                Title = "Booking conflict",
+                Detail = context.Exception.Message,
                 Instance = context.HttpContext.Request.Path
             };
             problem.Extensions["traceId"] = context.HttpContext.TraceIdentifier;

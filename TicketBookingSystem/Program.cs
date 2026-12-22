@@ -6,6 +6,7 @@ using TicketBookingSystem.DataBase;
 using TicketBookingSystem.Services.EventsServices;
 using TicketBookingSystem.Services.EventgoersServices;
 using TicketBookingSystem.Services.TicketsServices;
+using TicketBookingSystem.Services.ReservationsServices;
 using TicketBookingSystem.Swagger;
 using TicketBookingSystem.TicketPricingEngine;
 using BookingDbContext = TicketBookingSystem.DataBase.DataBase;
@@ -36,6 +37,8 @@ builder.Services.AddScoped<ITicketCommands>(services => services.GetRequiredServ
 builder.Services.AddScoped<EventgoerServices>();
 builder.Services.AddScoped<IEventgoerServices>(services => services.GetRequiredService<EventgoerServices>());
 builder.Services.AddScoped<IEventgoerCommands>(services => services.GetRequiredService<EventgoerServices>());
+builder.Services.AddScoped<IReservationServices, ReservationServices>();
+builder.Services.AddHostedService<ReservationExpirationWorker>();
 
 builder.Services.AddControllers(options => options.Filters.Add<CapacityConflictFilter>());
 builder.Services.AddProblemDetails();
@@ -58,6 +61,11 @@ builder.Services.AddSwaggerGen(options =>
             يحتفظ GET بالسعر المحفوظ للتذكرة. يُعاد حساب السعر عند إنشاء التذكرة أو تعديلها عبر PUT.
             يعرض GET /feature/event/{id} السعة والمتبقي لكل فئة. السعة صفر تغلق الفئة للبيع.
             يرجع الحجز 409 عند نفاد الفئة، ويرجع تعديل الفعالية 409 إذا خفّضت السعة تحت العدد المباع.
+
+            للحجز المؤقت استخدم POST /feature/reservation بنفس eventId وeventgoerId وcategory.
+            يستمر الحجز خمس دقائق ويعرض expiresAtUtc وstatus. يحجز المكان ويثبّت السعر طوال المهلة.
+            استخدم POST /feature/reservation/{id}/confirm لتأكيده وإصدار تذكرة، أو /cancel لإلغائه.
+            عند انتهاء المهلة تعود السعة تلقائيًا ويصبح التأكيد غير متاح.
             """
     });
     options.SchemaFilter<TicketRequestSchemaFilter>();

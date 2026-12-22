@@ -60,7 +60,7 @@ namespace TicketBookingSystem.Controllers
         }
 
         [HttpPost]
-        [EndpointSummary("Create a ticket")]
+        [EndpointSummary("Create a confirmed ticket directly")]
         [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict, "application/problem+json")]
         [EndpointDescription("Use an existing event ID and eventgoer ID. The price is the event base price multiplied by the category multiplier. The Location header links to the new ticket.")]
         [Consumes("application/json")]

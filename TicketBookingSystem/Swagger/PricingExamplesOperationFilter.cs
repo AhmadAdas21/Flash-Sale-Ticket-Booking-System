@@ -5,6 +5,7 @@ using Swashbuckle.AspNetCore.SwaggerGen;
 using TicketBookingSystem.Dtos.Event;
 using TicketBookingSystem.Dtos.Eventgoer;
 using TicketBookingSystem.Dtos.Ticket;
+using TicketBookingSystem.Dtos.Reservation;
 using TicketBookingSystem.Models;
 using TicketBookingSystem.TicketPricingEngine;
 
@@ -76,6 +77,13 @@ namespace TicketBookingSystem.Swagger
                 "السعر المحسوب يظهر في ticketPrice ضمن الرد. أمثلة الأسعار أدناه تفترض أن basePrice للفعالية يساوي 20. " +
                 "عند تعديل التذكرة يُعاد حساب السعر وفق السعر الأساسي والمضاعفات الحالية. " +
                 "إذا نفدت سعة الفئة يرجع الرد 409. نقل تذكرة لفئة أخرى يحتاج مكانًا متاحًا فيها، وحذف التذكرة يحرّر مكانها.";
+            if (requestType == typeof(CreateReservation))
+            {
+                operation.Description = "يحجز مكانًا واحدًا لمدة خمس دقائق ويثبّت السعر المحسوب. " +
+                    "انسخ reservationId من الرد ثم استخدم /confirm لإصدار التذكرة أو /cancel لتحرير المكان. " +
+                    "وقت الانتهاء expiresAtUtc بتوقيت UTC. انتهاء المهلة يحرّر السعة تلقائيًا حتى قبل تشغيل مهمة التنظيف. " +
+                    "استبدل eventId وeventgoerId بالمعرّفات الموجودة. أمثلة الأسعار تفترض basePrice يساوي 20.";
+            }
 
             foreach (var category in Enum.GetValues<TicketCategory>())
             {

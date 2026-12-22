@@ -16,5 +16,6 @@
         public int VvipCapacity { get; set; }
 
         public ICollection<Tickets> Tickets { get; set; } = new List<Tickets>();
+        public ICollection<TicketReservation> Reservations { get; set; } = new List<TicketReservation>();
     }
 }

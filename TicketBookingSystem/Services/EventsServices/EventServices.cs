@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using TicketBookingSystem.Dtos.Event;
 using TicketBookingSystem.Interfaces;
 using TicketBookingSystem.Models;
+using TicketBookingSystem.DataBase;
 using BookingDbContext = TicketBookingSystem.DataBase.DataBase;
 
 namespace TicketBookingSystem.Services.EventsServices
@@ -23,9 +24,15 @@ namespace TicketBookingSystem.Services.EventsServices
             RegularCapacity = e.RegularCapacity,
             VipCapacity = e.VipCapacity,
             VvipCapacity = e.VvipCapacity,
-            RegularAvailable = e.RegularCapacity - e.Tickets.Count(t => t.Category == TicketCategory.Regular),
-            VipAvailable = e.VipCapacity - e.Tickets.Count(t => t.Category == TicketCategory.VIP),
-            VvipAvailable = e.VvipCapacity - e.Tickets.Count(t => t.Category == TicketCategory.VVIP),
+            RegularAvailable = e.RegularCapacity - e.Tickets.Count(t => t.Category == TicketCategory.Regular) -
+                e.Reservations.Count(r => r.Category == TicketCategory.Regular && r.Status == ReservationStatus.Pending &&
+                    r.ExpiresAtUnixSeconds > DatabaseClock.UnixSeconds()),
+            VipAvailable = e.VipCapacity - e.Tickets.Count(t => t.Category == TicketCategory.VIP) -
+                e.Reservations.Count(r => r.Category == TicketCategory.VIP && r.Status == ReservationStatus.Pending &&
+                    r.ExpiresAtUnixSeconds > DatabaseClock.UnixSeconds()),
+            VvipAvailable = e.VvipCapacity - e.Tickets.Count(t => t.Category == TicketCategory.VVIP) -
+                e.Reservations.Count(r => r.Category == TicketCategory.VVIP && r.Status == ReservationStatus.Pending &&
+                    r.ExpiresAtUnixSeconds > DatabaseClock.UnixSeconds()),
             EventDate = e.EventDate,
             StartTime = e.StartTime,
             EndTime = e.EndTime
