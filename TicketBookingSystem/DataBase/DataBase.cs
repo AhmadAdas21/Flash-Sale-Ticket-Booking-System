@@ -22,6 +22,7 @@ namespace TicketBookingSystem.DataBase
 
             var ticket = modelBuilder.Entity<Tickets>();
             ticket.HasKey(t => t.TicketId);
+            ticket.Property(t => t.Category).HasColumnName("Categories").HasConversion<int>();
 
             ticket.HasOne(t => t.Event)
                 .WithMany(e => e.Tickets)

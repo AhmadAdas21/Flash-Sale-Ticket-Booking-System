@@ -1,5 +1,8 @@
 @TicketBookingSystem_HostAddress = http://localhost:5057
 @events = {{TicketBookingSystem_HostAddress}}/feature/event
+@tickets = {{TicketBookingSystem_HostAddress}}/feature/ticket
+# Set this to an existing eventgoer ID before creating a ticket.
+@eventgoerId = 1
 
 ### Create an event before running the requests that use its ID
 # @name createEvent
@@ -38,6 +41,44 @@ Content-Type: application/json
   "startTime": "2030-04-01T19:00:00",
   "endTime": "2030-04-01T21:00:00"
 }
+
+### Create a ticket for the event and an existing eventgoer
+# @name createTicket
+POST {{tickets}}
+Content-Type: application/json
+
+{
+  "eventId": {{createEvent.response.body.$.eventId}},
+  "eventgoerId": {{eventgoerId}},
+  "category": "VIP",
+  "ticketPrice": 12.50
+}
+
+### List all tickets
+GET {{tickets}}
+
+### Get the created ticket
+GET {{tickets}}/{{createTicket.response.body.$.ticketId}}
+
+### List tickets for the event
+GET {{tickets}}/event/{{createEvent.response.body.$.eventId}}
+
+### List tickets for the eventgoer
+GET {{tickets}}/eventgoer/{{eventgoerId}}
+
+### Update the created ticket
+PUT {{tickets}}/{{createTicket.response.body.$.ticketId}}
+Content-Type: application/json
+
+{
+  "eventId": {{createEvent.response.body.$.eventId}},
+  "eventgoerId": {{eventgoerId}},
+  "category": "VVIP",
+  "ticketPrice": 25.00
+}
+
+### Delete the created ticket before deleting its event
+DELETE {{tickets}}/{{createTicket.response.body.$.ticketId}}
 
 ### Delete the created event
 DELETE {{events}}/{{createEvent.response.body.$.eventId}}
