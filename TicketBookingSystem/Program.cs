@@ -31,7 +31,7 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "Ticket Booking API",
         Version = "v1",
-        Description = "Manage events and tickets. Replace the example IDs with existing event and eventgoer IDs."
+        Description = "Manage events, eventgoers and tickets. Create an event and eventgoer before booking a ticket."
     });
     options.SchemaFilter<TicketRequestSchemaFilter>();
 });
