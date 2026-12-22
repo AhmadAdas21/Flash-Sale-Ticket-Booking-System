@@ -45,9 +45,20 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "Ticket Booking API",
         Version = "v1",
-        Description = "Manage events, eventgoers and tickets. Create an event and eventgoer before booking a ticket."
+        Description = """
+            لتجربة تسعير التذاكر من Swagger اتبع الخطوات التالية.
+
+            1. أنشئ فعالية عبر POST /feature/event وحدّد basePrice، مثل 20، ثم انسخ eventId من الرد.
+            2. أنشئ حاضرًا عبر POST /feature/eventgoer ثم انسخ eventgoerId من الرد.
+            3. افتح POST /feature/ticket واختر Regular أو VIP أو VVIP من قائمة Examples.
+            4. اضغط Try it out واستبدل المعرّفات بالقيم التي نسختها، ثم اضغط Execute.
+            5. اقرأ ticketPrice في الرد. جرّب الفئات الأخرى بنفس معرّف الفعالية لمقارنة أسعارها.
+
+            يحتفظ GET بالسعر المحفوظ للتذكرة. يُعاد حساب السعر عند إنشاء التذكرة أو تعديلها عبر PUT.
+            """
     });
     options.SchemaFilter<TicketRequestSchemaFilter>();
+    options.OperationFilter<PricingExamplesOperationFilter>();
 });
 
 var app = builder.Build();

@@ -6,6 +6,7 @@ using TicketBookingSystem.Dtos.Ticket;
 using TicketBookingSystem.Interfaces;
 using TicketBookingSystem.Models;
 using TicketBookingSystem.TicketPricingEngine;
+using TicketBookingSystem.TicketPricingEngine.Categories;
 using BookingDbContext = TicketBookingSystem.DataBase.DataBase;
 using TicketBookingSystem.TicketPricingEngine.interfaces;
 
