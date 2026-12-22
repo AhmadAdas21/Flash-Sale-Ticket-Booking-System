@@ -45,12 +45,16 @@ namespace TicketBookingSystem.Swagger
                     ["eventCategory"] = new OpenApiString("Music"),
                     ["eventType"] = new OpenApiString("Indoor"),
                     ["basePrice"] = new OpenApiInteger(20),
+                    ["regularCapacity"] = new OpenApiInteger(500),
+                    ["vipCapacity"] = new OpenApiInteger(100),
+                    ["vvipCapacity"] = new OpenApiInteger(20),
                     ["eventDate"] = new OpenApiString("2030-04-01T00:00:00"),
                     ["startTime"] = new OpenApiString("2030-04-01T18:00:00"),
                     ["endTime"] = new OpenApiString("2030-04-01T20:00:00")
                 };
                 operation.Description = "أدخل السعر الأساسي في basePrice. بعد الإنشاء انسخ eventId من الرد لاستخدامه عند حجز التذكرة. " +
-                    "تعديل السعر الأساسي يؤثر على التذاكر التي تنشئها أو تعدّلها لاحقًا.";
+                    "تعديل السعر الأساسي يؤثر على التذاكر التي تنشئها أو تعدّلها لاحقًا. " +
+                    "حدّد سعة كل فئة، ويمكن ضبطها على صفر لإغلاق البيع. تخفيض السعة تحت العدد المباع يعيد 409.";
                 return;
             }
 
@@ -70,7 +74,8 @@ namespace TicketBookingSystem.Swagger
             operation.Description = "اختر الفئة من قائمة Examples ثم اضغط Try it out. " +
                 "استبدل eventId وeventgoerId بالمعرّفات التي رجعت من إنشاء الفعالية والحاضر. " +
                 "السعر المحسوب يظهر في ticketPrice ضمن الرد. أمثلة الأسعار أدناه تفترض أن basePrice للفعالية يساوي 20. " +
-                "عند تعديل التذكرة يُعاد حساب السعر وفق السعر الأساسي والمضاعفات الحالية.";
+                "عند تعديل التذكرة يُعاد حساب السعر وفق السعر الأساسي والمضاعفات الحالية. " +
+                "إذا نفدت سعة الفئة يرجع الرد 409. نقل تذكرة لفئة أخرى يحتاج مكانًا متاحًا فيها، وحذف التذكرة يحرّر مكانها.";
 
             foreach (var category in Enum.GetValues<TicketCategory>())
             {

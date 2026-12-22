@@ -19,6 +19,15 @@ namespace TicketBookingSystem.Dtos.Event
         [Required, Range(typeof(decimal), "0", "79228162514264337593543950335")]
         public decimal? BasePrice { get; set; }
 
+        [Required, Range(0, int.MaxValue)]
+        public int? RegularCapacity { get; set; }
+
+        [Required, Range(0, int.MaxValue)]
+        public int? VipCapacity { get; set; }
+
+        [Required, Range(0, int.MaxValue)]
+        public int? VvipCapacity { get; set; }
+
         public DateTime EventDate { get; set; }
         public DateTime StartTime { get; set; }
         public DateTime EndTime { get; set; }

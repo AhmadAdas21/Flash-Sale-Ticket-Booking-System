@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using TicketBookingSystem.Interfaces;
+using TicketBookingSystem.Exceptions;
 using TicketBookingSystem.DataBase;
 using TicketBookingSystem.Services.EventsServices;
 using TicketBookingSystem.Services.EventgoersServices;
@@ -36,7 +37,7 @@ builder.Services.AddScoped<EventgoerServices>();
 builder.Services.AddScoped<IEventgoerServices>(services => services.GetRequiredService<EventgoerServices>());
 builder.Services.AddScoped<IEventgoerCommands>(services => services.GetRequiredService<EventgoerServices>());
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(options => options.Filters.Add<CapacityConflictFilter>());
 builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -48,13 +49,15 @@ builder.Services.AddSwaggerGen(options =>
         Description = """
             لتجربة تسعير التذاكر من Swagger اتبع الخطوات التالية.
 
-            1. أنشئ فعالية عبر POST /feature/event وحدّد basePrice، مثل 20، ثم انسخ eventId من الرد.
+            1. أنشئ فعالية عبر POST /feature/event وحدّد basePrice وسعات Regular وVIP وVVIP ثم انسخ eventId من الرد.
             2. أنشئ حاضرًا عبر POST /feature/eventgoer ثم انسخ eventgoerId من الرد.
             3. افتح POST /feature/ticket واختر Regular أو VIP أو VVIP من قائمة Examples.
             4. اضغط Try it out واستبدل المعرّفات بالقيم التي نسختها، ثم اضغط Execute.
             5. اقرأ ticketPrice في الرد. جرّب الفئات الأخرى بنفس معرّف الفعالية لمقارنة أسعارها.
 
             يحتفظ GET بالسعر المحفوظ للتذكرة. يُعاد حساب السعر عند إنشاء التذكرة أو تعديلها عبر PUT.
+            يعرض GET /feature/event/{id} السعة والمتبقي لكل فئة. السعة صفر تغلق الفئة للبيع.
+            يرجع الحجز 409 عند نفاد الفئة، ويرجع تعديل الفعالية 409 إذا خفّضت السعة تحت العدد المباع.
             """
     });
     options.SchemaFilter<TicketRequestSchemaFilter>();

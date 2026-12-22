@@ -11,6 +11,9 @@
         public DateTime EndTime { get; set; }
         public string EventType { get; set; } = string.Empty;
         public decimal BasePrice { get; set; } = 10m;
+        public int RegularCapacity { get; set; }
+        public int VipCapacity { get; set; }
+        public int VvipCapacity { get; set; }
 
         public ICollection<Tickets> Tickets { get; set; } = new List<Tickets>();
     }

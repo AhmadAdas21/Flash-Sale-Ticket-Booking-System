@@ -54,6 +54,7 @@ namespace TicketBookingSystem.Controllers
 
         [HttpPut("{id:int}")]
         [EndpointSummary("Update an event and its base ticket price")]
+        [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict, "application/problem+json")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
