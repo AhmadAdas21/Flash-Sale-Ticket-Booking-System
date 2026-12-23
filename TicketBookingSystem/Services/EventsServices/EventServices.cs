@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using TicketBookingSystem.Dtos.Event;
 using TicketBookingSystem.Interfaces;
 using TicketBookingSystem.Models;
+using TicketBookingSystem.DataBase;
 using BookingDbContext = TicketBookingSystem.DataBase.DataBase;
 
 namespace TicketBookingSystem.Services.EventsServices
@@ -19,12 +20,23 @@ namespace TicketBookingSystem.Services.EventsServices
             EventDescription = e.EventDescription,
             EventCategory = e.EventCategory,
             EventType = e.EventType,
+            BasePrice = e.BasePrice,
+            RegularCapacity = e.RegularCapacity,
+            VipCapacity = e.VipCapacity,
+            VvipCapacity = e.VvipCapacity,
+            RegularAvailable = e.RegularCapacity - e.Tickets.Count(t => t.Category == TicketCategory.Regular) -
+                e.Reservations.Count(r => r.Category == TicketCategory.Regular && r.Status == ReservationStatus.Pending &&
+                    r.ExpiresAtUnixSeconds > DatabaseClock.UnixSeconds()),
+            VipAvailable = e.VipCapacity - e.Tickets.Count(t => t.Category == TicketCategory.VIP) -
+                e.Reservations.Count(r => r.Category == TicketCategory.VIP && r.Status == ReservationStatus.Pending &&
+                    r.ExpiresAtUnixSeconds > DatabaseClock.UnixSeconds()),
+            VvipAvailable = e.VvipCapacity - e.Tickets.Count(t => t.Category == TicketCategory.VVIP) -
+                e.Reservations.Count(r => r.Category == TicketCategory.VVIP && r.Status == ReservationStatus.Pending &&
+                    r.ExpiresAtUnixSeconds > DatabaseClock.UnixSeconds()),
             EventDate = e.EventDate,
             StartTime = e.StartTime,
             EndTime = e.EndTime
         };
-
-        private static readonly Func<Events, GetEvents> ToDto = Projection.Compile();
 
         public EventServices(BookingDbContext context)
         {
@@ -58,7 +70,7 @@ namespace TicketBookingSystem.Services.EventsServices
             ApplyRequest(request, entity);
             _context.EventsDb.Add(entity);
             await _context.SaveChangesAsync(cancellationToken);
-            return ToDto(entity);
+            return await QueryEvents().SingleAsync(e => e.EventId == entity.EventId, cancellationToken);
         }
 
         public async Task<GetEvents?> UpdateEvent(int id, UpdateEvent request, CancellationToken cancellationToken)
@@ -69,7 +81,7 @@ namespace TicketBookingSystem.Services.EventsServices
 
             ApplyRequest(request, entity);
             await _context.SaveChangesAsync(cancellationToken);
-            return ToDto(entity);
+            return await QueryEvents().SingleAsync(e => e.EventId == entity.EventId, cancellationToken);
         }
 
         public async Task<DeleteEventResult> DeleteEventById(int id, CancellationToken cancellationToken)
@@ -115,6 +127,10 @@ namespace TicketBookingSystem.Services.EventsServices
             entity.EventDescription = request.EventDescription.Trim();
             entity.EventCategory = request.EventCategory.Trim();
             entity.EventType = request.EventType.Trim();
+            entity.BasePrice = request.BasePrice!.Value;
+            entity.RegularCapacity = request.RegularCapacity!.Value;
+            entity.VipCapacity = request.VipCapacity!.Value;
+            entity.VvipCapacity = request.VvipCapacity!.Value;
             entity.EventDate = request.EventDate;
             entity.StartTime = request.StartTime;
             entity.EndTime = request.EndTime;

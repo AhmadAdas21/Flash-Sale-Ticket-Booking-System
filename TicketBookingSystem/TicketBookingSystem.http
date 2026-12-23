@@ -1,6 +1,7 @@
 @TicketBookingSystem_HostAddress = http://localhost:5057
 @events = {{TicketBookingSystem_HostAddress}}/feature/event
 @tickets = {{TicketBookingSystem_HostAddress}}/feature/ticket
+@reservations = {{TicketBookingSystem_HostAddress}}/feature/reservation
 # Set this to an existing eventgoer ID before creating a ticket.
 @eventgoerId = 1
 
@@ -14,6 +15,10 @@ Content-Type: application/json
   "eventDescription": "An evening of live music",
   "eventCategory": "Music",
   "eventType": "Outdoor",
+  "basePrice": 10,
+  "regularCapacity": 500,
+  "vipCapacity": 100,
+  "vvipCapacity": 20,
   "eventDate": "2030-04-01T00:00:00",
   "startTime": "2030-04-01T18:00:00",
   "endTime": "2030-04-01T20:00:00"
@@ -37,6 +42,10 @@ Content-Type: application/json
   "eventDescription": "An evening of live music",
   "eventCategory": "Music",
   "eventType": "Indoor",
+  "basePrice": 20,
+  "regularCapacity": 500,
+  "vipCapacity": 100,
+  "vvipCapacity": 20,
   "eventDate": "2030-04-01T00:00:00",
   "startTime": "2030-04-01T19:00:00",
   "endTime": "2030-04-01T21:00:00"
@@ -50,9 +59,28 @@ Content-Type: application/json
 {
   "eventId": {{createEvent.response.body.$.eventId}},
   "eventgoerId": {{eventgoerId}},
-  "category": "VIP",
-  "ticketPrice": 12.50
+  "category": "VIP"
 }
+
+### Reserve a place for five minutes with a fixed price
+# @name createReservation
+POST {{reservations}}
+Content-Type: application/json
+
+{
+  "eventId": {{createEvent.response.body.$.eventId}},
+  "eventgoerId": {{eventgoerId}},
+  "category": "VIP"
+}
+
+### Read reservation status and expiry
+GET {{reservations}}/{{createReservation.response.body.$.reservationId}}
+
+### Confirm before expiry to issue a ticket at the reserved price
+POST {{reservations}}/{{createReservation.response.body.$.reservationId}}/confirm
+
+### Cancel an active reservation (use this instead of confirming)
+POST {{reservations}}/{{createReservation.response.body.$.reservationId}}/cancel
 
 ### List all tickets
 GET {{tickets}}
@@ -73,8 +101,7 @@ Content-Type: application/json
 {
   "eventId": {{createEvent.response.body.$.eventId}},
   "eventgoerId": {{eventgoerId}},
-  "category": "VVIP",
-  "ticketPrice": 25.00
+  "category": "VVIP"
 }
 
 ### Delete the created ticket before deleting its event

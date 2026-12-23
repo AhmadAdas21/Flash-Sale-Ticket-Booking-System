@@ -7,6 +7,7 @@ namespace TicketBookingSystem.Controllers
 {
     [ApiController]
     [Route("feature/event")]
+    [Tags("Events")]
     public class EventController : ControllerBase
     {
         private readonly IEventServices _queries;
@@ -42,6 +43,7 @@ namespace TicketBookingSystem.Controllers
         }
 
         [HttpPost]
+        [EndpointSummary("Create an event with a base ticket price")]
         [ProducesResponseType(typeof(GetEvents), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<GetEvents>> CreateEvent([FromBody] CreateEvent request, CancellationToken cancellationToken)
@@ -51,6 +53,8 @@ namespace TicketBookingSystem.Controllers
         }
 
         [HttpPut("{id:int}")]
+        [EndpointSummary("Update an event and its base ticket price")]
+        [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict, "application/problem+json")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]

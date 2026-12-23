@@ -60,8 +60,9 @@ namespace TicketBookingSystem.Controllers
         }
 
         [HttpPost]
-        [EndpointSummary("Create a ticket")]
-        [EndpointDescription("Use an existing event ID and eventgoer ID. The Location header links to the new ticket.")]
+        [EndpointSummary("Create a confirmed ticket directly")]
+        [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict, "application/problem+json")]
+        [EndpointDescription("Use an existing event ID and eventgoer ID. The price is the event base price multiplied by the category multiplier. The Location header links to the new ticket.")]
         [Consumes("application/json")]
         [ProducesResponseType<GetTickets>(StatusCodes.Status201Created, "application/json")]
         [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
@@ -81,7 +82,8 @@ namespace TicketBookingSystem.Controllers
 
         [HttpPut("{id:int}")]
         [EndpointSummary("Update a ticket")]
-        [EndpointDescription("Provide all four fields, including the IDs of an existing event and eventgoer.")]
+        [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict, "application/problem+json")]
+        [EndpointDescription("Provide eventId, eventgoerId and category. The price is recalculated using the event base price and the current category multiplier.")]
         [Consumes("application/json")]
         [ProducesResponseType<GetTickets>(StatusCodes.Status200OK, "application/json")]
         [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
